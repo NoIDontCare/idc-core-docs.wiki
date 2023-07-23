@@ -63,12 +63,18 @@ The modifier name must be the item name that will be placed into the modifier sl
 
 # Container Size
 A passive collector's default container size is defined via XML. The following properties should be defined on the block. If these properties are not present, default values will be used.
-`<property name="ContColumns" value="3"/>`
-`<property name="ContRows" value="1"/>`
+```xml
+<property name="ContColumns" value="3"/>
+```
+```xml
+<property name="ContRows" value="1"/>
+```
 
 # Fuel
 Passive collectors can also optionally require fuel. Fuel can either be an item with durability or a stackable item. If an item with durability is used, one durability will be consumed per operation of the passive collector. If a stackable item is used, one item will be consumed per operation. Fuel can be defined as follows:
-`<property name="FuelItem" value="<item name>"/>`
+```xml
+<property name="FuelItem" value="<item name>"/>
+```
 
 # Further Examples
 I'm sure all this information may be confusing. To see the passive collector in action, you can see some mods using it below.
