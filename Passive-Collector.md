@@ -3,11 +3,15 @@ A passive collector will generate resources at a randomly chosen interval betwee
 
 # Defining Output Items
 A passive collector is capable of producing a variety of items. For the items to be parsed correctly, a block must have the following property for the parser to pick them up:  
-`<property name="HasItemConversions" value="true"/>`
+```xml
+<property name="HasItemConversions" value="true"/>
+```
 
 If multiple items are added to the output list, it will pick randomly from the list. An item can be defined as such: 
 
-`<item_conversion item="<item name>" lower_range="1" upper_range="10"/>`
+```xml
+<item_conversion item="<item name>" lower_range="1" upper_range="10"/>
+```
 
 The item name must be the name of the item as defined in its xml entry. The lower range must be greater than 0 and the upper range must be less than the max stack size of the item. If the upper and lower range are the same number, then the collector will produce the number specified.
 A block can have an infinite number of items in its item list, but the more items there are, the less of a chance a specific item is chosen. The list is not weighted.
@@ -36,7 +40,9 @@ The number of modifier slots must also be defined on the block.
 **Note:** The number of modifier slots is not the total number of modifiers. It is the count of the number of unique modifier items. If a modifier has multiple effects, it should only be counted once towards this number.
 
 Defining a modifier is simple.
-`<modifier name="<item name>" effect="<modifier>" value="<value 1>" secondary="<value 2>" thirdValue="<value 3>"/>`
+```xml
+<modifier name="<item name>" effect="<modifier>" value="<value 1>" secondary="<value 2>" thirdValue="<value 3>"/>
+```
 
 The modifier name must be the item name that will be placed into the modifier slot. The effect must be modifier type from the list in the previous section. Values 1, 2, and 3 may not all be used depending on the modifier type selected. A modifier can have multiple effects. Each effect must be defined as a new property. Some examples of modifiers can be found below.
 
