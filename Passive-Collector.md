@@ -2,7 +2,7 @@
 A passive collector will generate resources at a randomly chosen interval between its min and max times. A passive collector is capable of taking modifiers that can change the block's behavior if those modifiers are present.
 
 # Defining Output Items
-A passive collector is capable of producing a variety of items. For the items to be parsed correctly, a block must have the following property for the parser to pick them up:
+A passive collector is capable of producing a variety of items. For the items to be parsed correctly, a block must have the following property for the parser to pick them up:  
 `<property name="HasItemConversions" value="true"/>`
 
 If multiple items are added to the output list, it will pick randomly from the list. An item can be defined as such: 
