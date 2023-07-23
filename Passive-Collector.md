@@ -32,11 +32,15 @@ Modifiers are like tools in workstations. They are capable of changing various b
 
 # Defining Modifiers
 Modifiers are defined on the block and parsed by a custom XML parser. In order for the parser to detect the properties on the block, the following property must be defined:
-`<property name="HasModifiers" value="true"/>`
+```xml
+<property name="HasModifiers" value="true"/>
+```
 Blocks without this property will not have their modifiers read even if they have modifiers defined. 
 
 The number of modifier slots must also be defined on the block.
-`<property name="NumModifiersSlots" value="1"/>`
+```xml
+<property name="NumModifiersSlots" value="1"/>
+```
 **Note:** The number of modifier slots is not the total number of modifiers. It is the count of the number of unique modifier items. If a modifier has multiple effects, it should only be counted once towards this number.
 
 Defining a modifier is simple.
