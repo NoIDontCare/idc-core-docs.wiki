@@ -51,9 +51,7 @@ Defining a modifier is simple.
 The modifier name must be the item name that will be placed into the modifier slot. The effect must be modifier type from the list in the previous section. Values 1, 2, and 3 may not all be used depending on the modifier type selected. A modifier can have multiple effects. Each effect must be defined as a new property. Some examples of modifiers can be found below.
 
 - Speed
-  * ```xml
-<modifier name="<item name>" effect="Speed" value="-0.2"/>
-```
+  * ```xml <modifier name="<item name>" effect="Speed" value="-0.2"/> ```
  - Output Slots
    *   `<modifier name="<item name>" effect="OutputSlots" value="3"/>`
 - Replace Item
