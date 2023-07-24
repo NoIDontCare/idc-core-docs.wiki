@@ -51,15 +51,25 @@ Defining a modifier is simple.
 The modifier name must be the item name that will be placed into the modifier slot. The effect must be modifier type from the list in the previous section. Values 1, 2, and 3 may not all be used depending on the modifier type selected. A modifier can have multiple effects. Each effect must be defined as a new property. Some examples of modifiers can be found below.
 
 - Speed
-  ```xml <modifier name="<item name>" effect="Speed" value="-0.2"/> ```
+   ```xml 
+  <modifier name="<item name>" effect="Speed" value="-0.2"/> 
+  ```
  - Output Slots
-   *   `<modifier name="<item name>" effect="OutputSlots" value="3"/>`
+   ```xml
+   <modifier name="<item name>" effect="OutputSlots" value="3"/>
+   ```
 - Replace Item
-  * `<modifier name="<item name>" effect="ReplaceItem" value="<item to be replaced>" secondary="<item to replace with>"/>`
+  ```xml 
+  <modifier name="<item name>" effect="ReplaceItem" value="<item to be replaced>" secondary="<item to replace with>"/>
+  ```
 - Item Quantity
-  * `<modifier name="<item name>" effect="ItemQuantity" value="<item whose quantity to change>" secondary="<new lower bound>" thirdValue="<new upper bound>"/>`
+  ```xml 
+  <modifier name="<item name>" effect="ItemQuantity" value="<item whose quantity to change>" secondary="<new lower bound>" thirdValue="<new upper bound>"/>
+  ```
 - Heat Map
-  * `<modifier name="<item name>" effect="HeatMapModifier" value="<new heat map strength>" secondary="<new heat map time>" thirdValue="<new heat map frequency>"/>`
+  ```xml 
+  <modifier name="<item name>" effect="HeatMapModifier" value="<new heat map strength>" secondary="<new heat map time>" thirdValue="<new heat map frequency>"/>
+  ```
 
 # Container Size
 A passive collector's default container size is defined via XML. The following properties should be defined on the block. If these properties are not present, default values will be used.
