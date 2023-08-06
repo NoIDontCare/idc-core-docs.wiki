@@ -86,7 +86,14 @@ Passive collectors can also optionally require fuel. Fuel can either be an item 
 <property name="FuelItem" value="<item name>"/>
 ```
 
+# Sky Access
+As of V2.0.2, passive collectors can disable their sky access requirement. The following property will disable the sky access requirement for the passive collector. Passive collector blocks without this property, or with the property set to true, will require sky access to function.
+```xml
+<property name="NeedsSkyAccess" value="false"/>
+```
+
 # Further Examples
 I'm sure all this information may be confusing. To see the passive collector in action, you can see some mods using it below.
 [Advanced Dew Collector](https://www.nexusmods.com/7daystodie/mods/3150?tab=description&BH=0)  
 [IDC Animal Snare](https://www.nexusmods.com/7daystodie/mods/3343/?tab=description)
+[IDC Beehives](https://www.nexusmods.com/7daystodie/mods/3419/?tab=description)
