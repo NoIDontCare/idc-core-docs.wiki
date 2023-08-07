@@ -73,8 +73,8 @@ The second file requiring modification is `gamestages.xml`. The spawner name mus
 </config>
 ```
 
-The final file needing modification is `spawning.xml`. The entityspawner name MUST match the entitygroup name or errors will be thrown.
-## spawning.xml. You must define an entry for each entry you created in gamestages.xml  
+The final file needing modification is `spawning.xml`. The entityspawner name MUST match the entitygroup name or errors will be thrown. You must define an entry for each entry you created in gamestages.xml  
+## spawning.xml. 
 ```xml
 <config>
 	<append xpath="/spawning">
