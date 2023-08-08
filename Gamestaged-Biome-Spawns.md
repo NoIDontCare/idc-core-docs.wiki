@@ -99,6 +99,8 @@ Any number of gamestages can be defined. The number of gamestages defined per bi
 </config>
 ```
 The second file needing modification is `spawning.xml`. A spawner must be defined for each gamestage defined in `gamestages.xml`. The names provided in `gamestages.xml` must match the entries in `spawning.xml`.
+
+## spawning.xml
 ```xml
 <config>
 	<append xpath="/spawning">
