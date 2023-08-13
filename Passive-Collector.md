@@ -73,7 +73,7 @@ The modifier name must be the item name that will be placed into the modifier sl
   <modifier name="<item name>" effect="HeatMapModifier" value="<heat map strength mult>" secondary="<heat map time mult>" thirdValue="<heat map frequency mult>"/>
   ```
 - Rolls
-  * ```xml 
+  ```xml 
   <modifier name="<item name>" effect="RollsModifier" value="<new rolls number>"/>
   ```
 # Container Size
