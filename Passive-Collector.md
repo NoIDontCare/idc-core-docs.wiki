@@ -29,6 +29,8 @@ Modifiers are like tools in workstations. They are capable of changing various b
   * An item quantity modifier will change the specified item's output range.
 - Heat Map
   * A heat map modifier can change the heat produced by the block.
+- Rolls
+  * A rolls modifier can change the number of rolls the block does when producing items.
 
 # Defining Modifiers
 Modifiers are defined on the block and parsed by a custom XML parser. In order for the parser to detect the properties on the block, the following property must be defined:
@@ -70,7 +72,10 @@ The modifier name must be the item name that will be placed into the modifier sl
   ```xml 
   <modifier name="<item name>" effect="HeatMapModifier" value="<heat map strength mult>" secondary="<heat map time mult>" thirdValue="<heat map frequency mult>"/>
   ```
-
+- Rolls
+  * ```xml
+  <modifier name="<item name>" effect="RollsModifier" value="<new rolls number>"/>
+  ```
 # Container Size
 A passive collector's default container size is defined via XML. The following properties should be defined on the block. If these properties are not present, default values will be used.
 ```xml
@@ -93,7 +98,9 @@ As of V2.0.2, passive collectors can disable their sky access requirement. The f
 ```
 # Rolls
 Passive collectors will roll X number of times when producing an item. This means the collector can produce items X number of times when its timer runs out. The default number of rolls is 1 however this value is configurable.
-`<property name="NumRolls" value="<number of rolls>"/>`
+```xml
+<property name="NumRolls" value="<number of rolls>"/>
+```
 A rolls value of 3 will cause the collector to produce items 3 times when its timer runs out.
 
 # Further Examples
