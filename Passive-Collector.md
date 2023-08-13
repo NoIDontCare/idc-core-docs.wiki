@@ -91,6 +91,10 @@ As of V2.0.2, passive collectors can disable their sky access requirement. The f
 ```xml
 <property name="NeedsSkyAccess" value="false"/>
 ```
+# Rolls
+Passive collectors will roll X number of times when producing an item. This means the collector can produce items X number of times when its timer runs out. The default number of rolls is 1 however this value is configurable.
+`<property name="NumRolls" value="<number of rolls>"/>`
+A rolls value of 3 will cause the collector to produce items 3 times when its timer runs out.
 
 # Further Examples
 I'm sure all this information may be confusing. To see the passive collector in action, you can see some mods using it below.
