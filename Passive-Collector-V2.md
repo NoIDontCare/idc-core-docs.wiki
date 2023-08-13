@@ -1,5 +1,7 @@
-# Passive Collector
+# Passive Collector V2
 A passive collector will generate resources at a randomly chosen interval between its min and max times. A passive collector is capable of taking modifiers that can change the block's behavior if those modifiers are present.
+
+NOTE: Passive Collector V1 is obsolete and will be removed in a future update. It is currently being kept for compatibility purposes.
 
 # Defining Output Items
 A passive collector is capable of producing a variety of items. For the items to be parsed correctly, a block must have the following property for the parser to pick them up:  
