@@ -1,6 +1,11 @@
 ## Player Leveling Customization
 IDC Core features the ability to set the required amount of XP required to level on a per level basis. The number of skill points given per level can also be customized.
 
+This feature is disabled by default. To enable it, you must change the following property in the blocks.xml file.
+```xml
+<property name="IndividualizedPlayerLevels" value="true"/>
+```
+
 The following example sets the XP required for to level up the for the first ten player levels. Reaching level ten also grants two skill points instead of the default one. The `exp_to_level` is **cumulative**. This means that to go from level two to level three, only an additional 1000 XP is required. If a level is not defined in the level table, vanilla behavior will be followed when calculating XP to the next level and the skill points to give.
 ```xml
 <level max_level="300" exp_to_level="10000" experience_multiplier="1.05" skill_points_per_level="1" clamp_exp_cost_at_level="60">
