@@ -17,7 +17,7 @@ By default, landclaims don't prevent zombies from spawning inside them. IDC Core
 ```
 
 ## Multi Screamers
-Tired of only one screamer spawning when the heat level for a chunk reaches 100? IDC Core can fix that. With the multi screamer functionality enabled, there is a chance that multiple screamers will spawn. The options for this feature are configurable. `MultiScreamerChance` dictates the chance multiple screamers are spawned. This value should be between 0 and 1. `MultiScreamerBounds` dictates how many screamers can be spawned. The first number is the lower bound, and the second number is the upper bound. A random number will be chosen between the two bounds.
+Tired of only one screamer spawning when the heat level for a chunk reaches 100? IDC Core can fix that. With the multi screamer functionality enabled, there is a chance that multiple screamers will spawn. The options for this feature are configurable. `MultiScreamerChance` dictates the chance multiple screamers are spawned. This value should be between 0 and 1. `MultiScreamerBounds` dictates how many screamers can be spawned. The first number is the lower bound, and the second number is the upper bound. A random number will be chosen between the two bounds. This feature is disabled by default.
 ```xml
 <property class="ScreamerOptions">
   <property name="MultiScreamerEnabled" value="false"/>
