@@ -18,6 +18,4 @@ An example recipe is provided below:
 ```
 The above example will produce 1 stone arrow, 2 iron arrows, and 5 exploding arrows when crafted. Recipes can have up to 5 total output items.
 ## Recipe Output UI Tab
-IDC Core automatically adds a tab to the crafting window to show what a recipe will create. This works with vanilla recipes and modded recipes.
-![]()
-
+IDC Core automatically adds a tab to the crafting window to show what a recipe will create. This works with vanilla recipes and modded recipes.  
