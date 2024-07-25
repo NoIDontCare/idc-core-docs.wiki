@@ -1,7 +1,8 @@
-# Passive Collector V2
+
+# Passive Collector
 A passive collector will generate resources at a randomly chosen interval between its min and max times. A passive collector is capable of taking modifiers that can change the block's behavior if those modifiers are present.
 
-NOTE: Passive Collector V1 is obsolete and will be removed in a future update. It is currently being kept for compatibility purposes.
+NOTE: Passive Collector V1 and V2 have been removed in IDCCore 3.0.0.
 
 # Defining Output Items
 A passive collector is capable of producing a variety of items. For the items to be parsed correctly, a block must have the following property for the parser to pick them up:  
@@ -16,7 +17,13 @@ If multiple items are added to the output list, it will pick randomly from the l
 ```
 
 The item name must be the name of the item as defined in its xml entry. The lower range must be greater than 0 and the upper range must be less than the max stack size of the item. If the upper and lower range are the same number, then the collector will produce the number specified.
-A block can have an infinite number of items in its item list, but the more items there are, the less of a chance a specific item is chosen. The list is not weighted.
+A block can have an infinite number of items in its item list, but the more items there are, the less of a chance a specific item is chosen. 
+
+As of IDCCore 3.0.0, passive collector output lists ARE weighted. Items without a specified weight have a weight of 1. A weight can be specified as follows:
+```xml
+<item_conversion item="<item name>" lower_range="3" upper_range="7" weight="5"/>
+```
+NOTE: Weight MUST be an integer value.
 
 # Modifiers
 Modifiers are like tools in workstations. They are capable of changing various block properties. The following modifiers are currently available:
@@ -90,11 +97,33 @@ A passive collector's default container size is defined via XML. The following p
 # Fuel
 Passive collectors can also optionally require fuel. Fuel can either be an item with durability or a stackable item. If an item with durability is used, one durability will be consumed per operation of the passive collector. If a stackable item is used, one item will be consumed per operation. Fuel can be defined as follows:
 ```xml
-<property name="FuelItem" value="<item name>"/>
+<property name="FuelItems" value="<item name>,<fuel value>"/>
+```
+NOTE: The fuel value must be set, but is only used if the fuel bar is enabled.
+
+IDCCore 3.0.0 brings a new way of fuel consumption for passive collectors in the fuel bar. To enable fuel bar functionality, the following property must be defined.
+```xml
+<property name="ShouldUseFuelBar" value="true"/>
+```
+If the fuel bar is enabled, the following properties must be set as well.
+```xml
+			<property name="MaxFuelLevel" value="10000"/>
+			<property name="FuelConsumptionPerItem" value="50"/>
 ```
 
+# Item Stacking
+New in 3.0.0, passive collectors can allow items inside to stack when produced.
+```xml
+<property name="AllowItemsToStack" value="true"/>
+```
+Items will stack to their stack limits from items.xml. However, a different limit can be set per item.
+```xml
+<item_conversion item="resourceAnimalFat" lower_range="2" upper_range="4" max_stack_count="10"/>
+```
+The above will only allow animal fat in the collector to stack to 10 before it starts a new stack of items.
+
 # Sky Access
-As of V2.0.2, passive collectors can disable their sky access requirement. The following property will disable the sky access requirement for the passive collector. Passive collector blocks without this property, or with the property set to true, will require sky access to function.
+Passive collectors can disable their sky access requirement. The following property will disable the sky access requirement for the passive collector. Passive collector blocks without this property, or with the property set to true, will require sky access to function.
 ```xml
 <property name="NeedsSkyAccess" value="false"/>
 ```
@@ -104,6 +133,14 @@ Passive collectors will roll X number of times when producing an item. This mean
 <property name="NumRolls" value="<number of rolls>"/>
 ```
 A rolls value of 3 will cause the collector to produce items 3 times when its timer runs out.
+
+# Water Behavior
+Passive collectors have properties to change how they interact with water.
+```xml
+<property name="RequirePlacementInWater" value="false"/>
+<property name="WaterBlocksFunction" value="false"/>
+```
+The first property will ensure the passive collector can only be placed in water. The second property changes if being placed in water stops the collector from functioning. If `RequirePlacementInWater` is set to true, `WaterBlocksFunction` MUST be set to false.
 
 # Further Examples
 I'm sure all this information may be confusing. To see the passive collector in action, you can see some mods using it below.
